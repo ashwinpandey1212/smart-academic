@@ -1,0 +1,17 @@
+# The app's source code is committed as a zip archive ("smart-academic (1).zip").
+# The build extracts it into ./app, installs dependencies with Bun (the project
+# ships a bun.lock that needs Bun 1.4+), and runs the Vite production build.
+[build]
+  command = "unzip -q -o 'smart-academic (1).zip' -d app && cd app && npx --yes bun@1.4.5 install --frozen-lockfile && npx --yes bun@1.4.5 run build"
+  publish = "app/dist"
+
+[build.environment]
+  # Vite 8 requires Node 20.19+ / 22.12+.
+  NODE_VERSION = "22"
+
+# React Router single-page app: serve index.html for client-side routes
+# such as /signin, /signup and /mentor.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
